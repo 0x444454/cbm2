@@ -2,10 +2,10 @@
 
 This is a superset/expansion of [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka), adding a LCD touch-screen video display and SD card reader.
 
-With ***USBKAV**, you can:
-- Connect a USB keyboard (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
-- And/or use the LCD touch-screen as a keyboard.  
-- And/or fast upload/execute programs, binaries and play C64 SID files from SD card to your CBM-II (through the keyboard port).  
+With **USBKAV**, you can:
+- Connect a *USB keyboard* (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
+- And/or use the *LCD touch-screen* as a keyboard.  
+- And/or fast *upload/execute* programs, binaries and play C64 SID files from SD card to your CBM-II (through the keyboard port).  
 
 **NOTE: This is for High-Profile machines (separate keyboard).**  However, it can be adapted for Low-Profile machines.  
 The current prototype is using a breadboard. PCB is work in progress.  
