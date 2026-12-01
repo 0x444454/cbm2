@@ -39,13 +39,13 @@ Installing Kernal 04u is *not* required, so if you want to keep your original RO
 Kernal 04u is a modified version of the original Kernal 04b so that USBKAV can upload files almost immediately, without the need to wait several seconds to upload the receiver program after a cold-boot.  
 It is made to be 100% compatible with the original 04b Kernal.
 
-![overall](media/kernal_rom.jpg)
-_OneROM Fire 24 with Kernal 04u. The USB-C cable is only for programming._  
-
 **How to install:**  
 - Download the [Kernal 04u](release/901244-04u-Kernal.bin) image.  
 - Flash it on a 24-pin "2364" compatible Flash ROM like the [OneROM](https://onerom.org) _Fire 24_. You can also burn it on a 27C64 EPROM, but you'll need a 28-pin to 24-pin adapter.  
-- Replace the original ROM in U17, which is unfortunately unlabeled on the motherboard. See my picture below to find it.  
+- Replace the original ROM in U17, which is unfortunately unlabeled on the motherboard. See the picture below to find its location.   
+
+![overall](media/kernal_rom.jpg)
+_OneROM Fire 24 with Kernal 04u. The USB-C cable is only for programming._  
 
 ## Connecting USBKAV to CBM-II
 
