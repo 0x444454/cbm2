@@ -3,10 +3,10 @@
 This is a superset/expansion of [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka), adding a LCD touch-screen video display and SD card reader.
 
 With **USBKAV**, you can:
-- Connect a *USB keyboard* (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
-- and/or use the *LCD touch-screen* as a keyboard, showing PETSCII characters depending on the modifier key.  
-- and/or *fast upload* programs/binaries and execute them automatically.  
-- and/or play C64 *SID tunes* on SD card injecting them and a [player](https://github.com/0x444454/cbm2/tree/main/sidplayer) into your CBM-II.  
+- Connect a **USB keyboard** (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
+- and/or use the **LCD touch-screen** as a keyboard, showing PETSCII characters depending on the modifier key.  
+- and/or **fast upload** programs/binaries and execute them automatically.  
+- and/or play C64 **SID tunes** on SD card injecting them and a [player](https://github.com/0x444454/cbm2/tree/main/sidplayer) into your CBM-II.  
 
 **NOTE: This is for High-Profile machines (separate keyboard).**  However, it can be adapted for Low-Profile machines.  
 The current prototype is using a breadboard. PCB is work in progress.  
