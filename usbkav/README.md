@@ -4,8 +4,9 @@ This is a superset/expansion of [USBKA](https://github.com/0x444454/cbm2/tree/ma
 
 With **USBKAV**, you can:
 - Connect a *USB keyboard* (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
-- and/or use the *LCD touch-screen* as a keyboard.  
-- and/or fast *upload/execute* programs, binaries and play C64 SID files from SD card to your CBM-II (through the keyboard port).  
+- and/or use the *LCD touch-screen* as a keyboard, showing PETSCII characters depending on the modifier key.  
+- and/or *fast upload* programs/binaries and execute them automatically.  
+- and/or play C64 *SID tunes* on SD card injecting them and a [player](https://github.com/0x444454/cbm2/tree/main/sidplayer) into your CBM-II.  
 
 **NOTE: This is for High-Profile machines (separate keyboard).**  However, it can be adapted for Low-Profile machines.  
 The current prototype is using a breadboard. PCB is work in progress.  
@@ -55,7 +56,14 @@ Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).
 
 ## Troubleshooting
 
-See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for hardware troubleshooting.
+See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for any issue related with keyboard input.  
+Make sure the virtual keyboard (touch screen) is working before testing other functions.  
+
+- Problem: The upload file browser finds no files in the SD card. Solution:CMake sure your card is inserted correctly and formatted as FAT32. I have not tested cards bigger than 32 GB.  
+- Problem: SID player issues. Solution: Check the [CBM II SID player project](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
+- Problem: Uploading a file causes weird characters to be typed on screen. Solution: This is normal. USBKAV types abbreviated BASIC commands to activate the file transfer routines.  If you are using the original ROM, the first upload after a cold-start will require USBKAV to type-in the entire receiver program. USBKAV can type much faster than a human, but it still requires several seconds. Kernal 04u embeds the receiver so it does not have to be typed-in.  
+- Problem: Sometimes USBKAV tries to type-in the receiver program even using Kernal 04u. Solution: Soft-reset the machine and try uploading again.  
+- Problem: Something weird is happening. Solution: Soft-reset the machine and try again.  
 
 ## References
 
