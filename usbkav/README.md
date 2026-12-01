@@ -1,0 +1,67 @@
+# CBM-II (B128/B256) USB Keyboard Adapter with Video display
+
+This is a superset/expansion of [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka), adding a LCD touch-screen video display and SD card reader.
+
+With ***USBKAV**, you can:
+- Connect a USB keyboard (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
+- And/or use the LCD touch-screen as a keyboard.  
+- And/or fast upload/execute programs, binaries and play C64 SID files from SD card to your CBM-II (through the keyboard port).  
+
+**NOTE: This is for High-Profile machines (separate keyboard).**  However, it can be adapted for Low-Profile machines.  
+The current prototype is using a breadboard. PCB is work in progress.  
+
+![overall](media/usbkav_overall.jpg)
+*The current prototype*
+
+## Ingredients
+
+| **Quantity** | **Item** | **Notes** |
+|:---|---|---|
+| 1 | [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) | The original USBKA device. |
+| 1 | [ELEGOO 2.8-Inch TFT Touch Screen with SD Card Slot](https://wiki.elegoo.com/en/oshw-parts-%26-accessories/screen-intruduction) | Get the version for Arduino R3 (works with Mega). |
+| 1 (optional) | [Kernal ROM version 04u](release/901244-04u-Kernal.bin) | I flash it on a [OneROM](https://onerom.org) _Fire 24_. |
+| 1 (optional) | MicroSD card formatted as FAT32. | Only needed for CBM-II file upload. |
+
+
+## Kernal ROM version 04u (optional step)
+
+Installing Kernal 04u is *not* required, so if you want to keep your original ROM you can skip this chapter.  
+
+**Q.** What is the benefit of Kernal 04u ?  
+**A.** If you want to upload files from USBKAV, this will save you several seconds after a cold-boot, as the CBM-II receiver program will be already present.  
+
+**Q.** Can I still upload files from USBKAV using the original Kernal ?  
+**A.** Yes, but the first upload after a cold-boot will take several seconds more to upload the loader.  
+
+**Q.** Does Kernal 04u affect compatibility with other software/hardware ?  
+**A.** No. But bugs happen, so I would not use it for mission critical tasks (e.g. control a manned spaceship ;-).  
+
+Kernal 04u is a modified version of the original Kernal 04b so that USBKAV can upload files almost immediately, without the need to wait several seconds to upload the receiver program after a cold-boot.  
+It is made to be 100% compatible with the original 04b Kernal.
+
+**How to install:**  
+- Download the [Kernal 04u](release/901244-04u-Kernal.bin) image.  
+- Flash it on a 24-pin "2364" compatible Flash ROM like the [OneROM](https://onerom.org) _Fire 24_. You can also burn it on a 27C64 EPROM, but you'll need a 28-pin to 24-pin adapter.  
+- Replace the original ROM in U17, which is unfortunately unlabeled on the motherboard. See my picture below to find it.  
+
+## Connecting USBKAV to CBM-II
+
+Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).
+
+## Troubleshooting
+
+See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for hardware troubleshooting.
+
+## References
+
+USBKA hardware references [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)#References  
+ELEGOO 2.8-Inch TFT Touch Screen with SD Card Slot [Wiki](https://wiki.elegoo.com/en/oshw-parts-%26-accessories/screen-intruduction)
+OneROM [GitHub project](https://github.com/piersfinlayson/one-rom)
+
+# LICENSE
+
+Creative Commons, CC BY
+
+https://creativecommons.org/licenses/by/4.0/deed.en
+
+Please add a link to this github project.
