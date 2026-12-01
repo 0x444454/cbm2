@@ -11,7 +11,7 @@ arduino-cli upload --fqbn arduino:avr:mega:cpu=atmega2560 --port COM3 --input-fi
 **NOTE: Use your COM port number instead of "COM3".**
 
 
-# CBM-II Hi-Profile ROM 901244-04u (optional, read docs)
+# CBM-II Kernal ROM 901244-04u (optional, read docs)
 
 ROM binary: **```901244-04u-Kernal.bin```**
 
