@@ -13,6 +13,7 @@ With **USBKAV**, you can:
 The current prototype is using a breadboard. PCB is work in progress.  
 
 ![keyboard](media/usbkav_keyboard.png) ![browser](media/usbkav_browser.png) ![upload](media/usbkav_upload.png)
+*Screenshots from the LCD touch-screen*
 
 ![overall](media/usbkav_overall.jpg)
 *The current prototype*
