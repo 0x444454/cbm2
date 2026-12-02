@@ -23,8 +23,10 @@ The current prototype is using a breadboard. PCB is work in progress.
 | 1 | [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) | The original USBKA device. |
 | 1 | [ELEGOO 2.8-Inch TFT Touch Screen with SD Card Slot](https://wiki.elegoo.com/en/oshw-parts-%26-accessories/screen-intruduction) | Get the version for Arduino R3 (works with Mega). |
 | 1 (optional) | [Kernal ROM version 04u](release/901244-04u-Kernal.bin) | I flash it on a [OneROM](https://onerom.org) _Fire 24_. |
-| 1 (optional) | MicroSD card formatted as FAT32. | Only needed for CBM-II file upload. |
+| 1 (optional) | MicroSD card formatted as FAT32 | Only needed for CBM-II file upload. |
 
+You'll also need some files on your SD card if you want to test uploads.  
+You can use .PRG, .SID, and .CBM2 files. For example, you can try with this game: [**_Rogue_**](https://github.com/0x444454/cbm2/tree/main/rogue).  
 
 ## Kernal ROM version 04u (optional step)
 
