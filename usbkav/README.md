@@ -62,7 +62,7 @@ Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).
 See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for any issue related with keyboard input.  
 Make sure the virtual keyboard (touch screen) is working before testing other functions.  
 
-- Problem: Something weird is happening. Solution: Power-cycle the machine and try again. &nbsp; **No cliché, I'm serious.** &nbsp; Some programs (including mine) mess up the system, and a simple reset does not seem to restore the system at power-on conditions.  Only then proceed with the following items.  
+- Problem: Something weird is happening. Solution: Power-cycle the machine and try again. &nbsp; **No cliché, I'm serious.** &nbsp; Some programs (including mine) mess up the system, and a simple reset does not seem to restore the system at power-on conditions (this is not a C64).  &nbsp; Only then, if you still have problems, proceed with the following items.  
 - Problem: Loading a BASIC program gives "Syntax Error ?" after `RUN`. Solution: Some previously run low-level app/game may have corrupted BASIC areas (happens also after playing some C64 SID tunes). A soft-reset is not enough. Power-cycle the machine.  
 - Problem: The upload file browser finds no files in the SD card. Solution: Make sure your card is inserted correctly and formatted as FAT32. I have not tested cards bigger than 32 GB.  
 - Problem: SID player issues. Solution: Check the [CBM II SID player project](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
