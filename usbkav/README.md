@@ -44,7 +44,7 @@ Installing Kernal 04u is *not* required, so if you want to keep your original RO
 **A.** Yes, but the first upload after a cold-boot will take several seconds more to upload the receiver program.  
 
 **Q.** Does Kernal 04u affect compatibility with other software/hardware ?  
-**A.** No. But bugs happen, so I would not use it for mission critical tasks (e.g. control a manned spaceship ;-).  
+**A.** No. But bugs happen, so I would not use it for mission critical tasks (e.g. send men to the moon ;-).  
 
 Kernal 04u is a modified version of the original Kernal 04b so that USBKAV can upload files almost immediately, without the need to wait several seconds to upload the receiver program after a cold-boot.  
 It is made to be 100% compatible with the original 04b Kernal.
