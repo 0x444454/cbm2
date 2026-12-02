@@ -42,7 +42,7 @@ NOTE: .PRG and .SID files are wrapped into CBM2 format before transmission.
 
 - Keyboard input is suspended.
 - The computer drives all eight PA bits and all eight PB bits as outputs.
-- The computer configures PC as inputs.
+- The computer configures PC as inputs before enabling the PA/PB outputs.
 - PC0..PC3 carry a nibble from the Mega to the computer.
 - PC4 is active-low for "DATA_VALID".
 - PC5 is a shared readback node through which the Mega samples bits of PA or PB, one bit at a time.
@@ -73,7 +73,7 @@ The KBLOAD receiver uses the keyboard 6525 TPI as follows (Bank-15):
 
 NOTE: PA and PB are normally scan outputs during normal KERNAL keyboard operation, while PC0..PC5 are keyboard sense inputs.  
 This protocol momentarily changes the values and interpretation of these signals without requiring PA/PB direction reversal.  
-As soon as the transfer is completed, normal KERNAL keyb op is resumed.  
+Normal KERNAL keyb op is resumed when an executable helper restores the keyboard ports and returns to BASIC.  
 
 ### 2.2 MT8816 matrix connections
 
@@ -149,7 +149,7 @@ The previous Y5 contact is opened before closing the new one.
 
 ## 3. Receiver startup and reuse
 
-The receiver resides in bank 15 `$0400..$0539`.  
+The receiver resides in bank 15 `$0400..$0532` (307 bytes).  
 The modified KERNAL 04u installs these receiver after each reset, ready to be launched if needed.  
 An original KERNAL is supported by USBKAV typing-in the installer if the receiver is not already present at the first upload attempt.  
 
@@ -166,6 +166,9 @@ After file validation, USBKAV does the following:
 3. If a READY receiver is found, start sending immediately.
 4. Otherwise, type a short BASIC fingerprint check if receiver code is present at $0400. If present, start receiver with "SYS1024".
 5. If no receiver present, or start attempt does not produce READY, type-in and run the BASIC installer. Then start the receiver.
+
+The fingerprint checks bank-15 `$0400` = `$78`, `$0417` = `$0A`, and `$052A` = `$8D`.  
+These addresses and values are fixed compatibility checks; compatible future receiver code can be added after the last check without changing the fingerprint.  
 
 ### 3.2 READY qualification
 
@@ -247,13 +250,15 @@ There is no file-level header.
 | --- | --- | --- | --- |
 | 0 | 1 byte | Bank and Flags | Flags and destination bank |
 | 1 | 2 bytes | Start address | Little-endian |
-| 3 | 2 bytes | Payload length | Little-endian; `$0000` means `$10000` bytes |
+| 3 | 2 bytes | Payload length | Little-endian; `$0000` means zero payload bytes |
 | 5 | 2 bytes, optional | Expected CRC16 | Little-endian; present only when bit 7 of "Bank and Flags" is set |
 | 5 or 7 | N bytes | Payload | Exactly the decoded length |
 
 The header is **5 bytes without CRC** or **7 bytes with CRC**.  
 No dummy CRC is sent when CRC is omitted.  
 The optional CRC precedes the payload and is never appended as a trailer.  
+For a zero-length chunk, USBKAV omits the CRC field and clears bit 7 before transmission.  
+
 
 ### 5.2 Bank and Flags header byte
 
@@ -267,18 +272,21 @@ The optional CRC precedes the payload and is never appended as a trailer.
 Examples: `$81` loads into bank 1 with CRC, `$82` loads into bank 2 with CRC, and `$9F` loads and executes in bank 15 with CRC.  
 
 The execution address is the chunk's start address; there is no separate execution-address field.  
-An executable chunk must be the last chunk in a `.CBM2` file accepted by the current sender.  
+An executable chunk or any zero-length chunk must be the last chunk in a `.CBM2` file accepted by the current sender.  
 Multiple non-executable chunks may target the same bank.  
-In the current protocol, execution must start at the start address of the last chunk. If a different start address is required, then create a final chunk containing just one data byte at the execution address.  
+Execution starts at the start address of the executable chunk. To jump to an arbitrary address without writing payload data there, use a final zero-length executable chunk.  
+A zero-length non-executable chunk ends the upload and leaves the receiver at READY for another transfer; it does not return to BASIC.  
 
 ### 5.3 Bounds and receiver limitations
 
-The maximum payload is 65536 bytes.  
-The sender rejects `start_address + length > 65536`; consequently a 65,536-byte chunk must start at `$0000`.  
+The maximum nonempty payload is 65534 (`$FFFE`) bytes.  
+**NOTE:** A payload size of 65535 (`$FFFF`) is RESERVED for future extensions and MUST NOT be used in the current version of the protocol.  
+The sender rejects as illegal chunks with `len > 65534`, nonempty payloads starting below `$0002`, and `start_address + len > 65536`.  
+This is because the first two addresses of each bank are reserved for the 6509 CPU banking registers.  
 This format-level validity does not imply that every address is ordinary RAM or safe to overwrite.  
 
 The compact receiver has its destination-range, self-overlap and execution-stub-overlap checks disabled.  
-It does not protect its own bank-15 code, active stack, monitor workspace or the 6509 bank registers at `$00` and `$01`.  
+It does not protect its own bank-15 code, active stack, monitor workspace or the 6509 banking registers at `$00` and `$01`.  
 Files must be prepared with valid hardware-specific memory placement.  
 A receiver overlap can destroy the transfer before an error can be reported.  
 
@@ -315,6 +323,7 @@ def crc16(data):
 USBKAV validates the file structure and requested payload CRCs before starting the binary transfer.  
 It generates CRCs for chunks wrapping `.PRG` and `.SID` files.  
 The receiver independently checks a requested CRC after receiving and writing the payload.  
+For zero-length chunks, the receiver ignores the CRC (if present).
 CRC failure provides no rollback: all received bytes up to the failure point will stay in memory.  
 The protocol does not retransmit a failed chunk, i.e. the transfer is simply interrupted with an error.  
 
@@ -344,9 +353,10 @@ The final acknowledgement is PB=`$20`, followed by PB=`$00` once the receiver re
 | `$E6` | Error F | Payload CRC mismatch |
 
 After a successful non-executable chunk, the receiver sets PA=`$04`, clears PB to zero, sets PA=`$0A`, and waits for the next chunk header.  
-After a successful executable chunk, PA remains $03 and PB retains the final nibble acknowledgement count. The receiver then immediately starts execution.  
+After a successful executable chunk, PA remains $03 for a nonempty payload, or $02 for a zero-length chunk, and PB retains the final nibble acknowledgement count. The receiver then immediately starts execution.  
 
-The transfer is terminated after receiving the executable chunk, or in case of error.  
+The transfer is terminated after receiving an executable chunk, a zero-length chunk, or in case of error.  
+A zero-length non-executable chunk returns to READY and waits for another transfer.  
 
 **NOTE:** The DONE signal is transient, ignored by the sender, only used for debugging (logic analyzer), and may be removed in future versions of the protocol.  
 The sender waits for PA=`$0A`, PB=`$00`.  
@@ -356,7 +366,7 @@ For error codes, the receiver writes the screen-code letter at bank 15 `$D04F`, 
 
 ## 8. Executable chunks
 
-When a chunk is marked as executable (bit 4 of Bank and Flags is set), and no error condition, the receiver terminates the transfer and constructs this handoff:  
+When a chunk is marked as executable (bit 4 of Bank and Flags is set), and no error condition, the receiver terminates the transfer and constructs this handoff. A zero-length executable chunk uses the same handoff without writing payload data at the jump address:  
 
 **NOTE:** _target_bank_ is the same as the executable chunk bank.  
 
@@ -390,8 +400,8 @@ The final nibble acknowledgement confirms that receiver has processed the final 
 ### `.CBM2`
 
 USBKAV validates and transmits the concatenated chunk headers and payloads.  
-It preserves optional-CRC decisions and bank/execute flags from the file.  
-A load-only file (no executable chunk) leaves KBLOAD waiting in READY for another upload (i.e. transfer is not terminated).  
+It preserves optional-CRC decisions and bank/execute flags from the file, except that CRC is omitted when transmitting zero-length chunks.  
+A load-only file (no executable chunk) leaves KBLOAD waiting in READY for another upload. A final zero-length non-executable chunk explicitly terminates the upload while leaving the receiver at READY.  
 
 ### `.PRG`
 
@@ -401,11 +411,11 @@ USBKAV wraps the remaining file bytes in a Bank-1 load-only chunk with CRC.
 
 For the standard CBM-II BASIC load address `$0003`, USBKAV also:  
 
-1. Waits for successful READY after the bank-1 chunk.
-2. Sends an 11-byte executable helper to bank 15 `$0700`.
-3. The helper updates BASIC's text-end pointer at bank-15 `$2F/$30` to the exclusive payload end, then jumps to the receiver's `resume_basic` routine at `$052D`.
-4. That routine restores keyboard scan cleanup values PB=`$FF`, PA=`$7F`, enables IRQs and returns.
-5. USBKAV then waits 300 ms, then clears the screen with Shift+Home, and finally types `run`<Return> to run the BASIC program.
+1. Waits for successful READY after the bank-1 chunk.  
+2. Sends a 21-byte executable helper to bank 15 `$0700`.  
+3. The helper updates BASIC's text-end pointer at bank-15 `$2F/$30` to the exclusive payload end.  
+4. The same helper restores keyboard scan cleanup values PB=`$FF`, PA=`$7F`, enables IRQs and executes `RTS` through the original BASIC `SYS` frame.   
+5. USBKAV then waits 300 ms, then clears the screen with Shift+Home, and finally types `run`<Return> to run the BASIC program.  
 
 Other `.PRG` load addresses are loaded without an automatic RUN or execution jump.  
 
