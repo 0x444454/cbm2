@@ -1,12 +1,13 @@
 # CBM-II (B128/B256) USB Keyboard Adapter with Video display
 
-This is a superset/expansion of [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka), adding a LCD touch-screen video display and SD card reader.
+This is a superset/expansion of [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).  
+It is simply a USBKA plus a third-party Arduino shield adding touch-screen and SD functionality, but this is enough to implement new interesting functionalities !  
 
 With **USBKAV**, you can:
 - Connect a **USB keyboard** (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
-- and/or use the **LCD touch-screen** as a keyboard, showing PETSCII characters depending on the modifier key.  
+- and/or use the **LCD touch-screen** as a keyboard, showing PETSCII characters depending on the modifier key.  No USB keyboard required.  
 - and/or **fast upload** programs/binaries and execute them automatically.  
-- and/or play C64 **SID tunes** on SD card injecting them and a [player](https://github.com/0x444454/cbm2/tree/main/sidplayer) into your CBM-II.  
+- and/or play C64 **SID tunes** on SD card injecting them wrapped into a [SID player](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
 
 **NOTE: This is for High-Profile machines (separate keyboard).**  However, it can be adapted for Low-Profile machines.  
 The current prototype is using a breadboard. PCB is work in progress.  
@@ -67,6 +68,11 @@ Make sure the virtual keyboard (touch screen) is working before testing other fu
 - Problem: Uploading a file causes weird characters to be typed on screen. Solution: This is normal. USBKAV types abbreviated BASIC commands to activate the file transfer routines.  If you are using the original ROM, the first upload after a cold-start will require USBKAV to type-in the entire receiver program. USBKAV can type much faster than a human, but it still requires several seconds. Kernal 04u embeds the receiver so it does not have to be typed-in.  
 - Problem: Sometimes USBKAV tries to type-in the receiver program even using Kernal 04u. Solution: Soft-reset the machine and try uploading again.  
 - Problem: Something weird is happening. Solution: Soft-reset the machine and try again.  
+
+## But why ?
+
+**Q.** Why not use to floppy disks ?  
+**A.** The main reason is my CBM-II machine is just the motherboard, as I could never find one (for a decent price). Besides, it's cool, and SD cards are a much more convenient/reliable media than floppy disks (and I don't have a floppy drive :-).  
 
 ## References
 
