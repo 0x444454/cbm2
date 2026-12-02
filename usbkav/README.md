@@ -55,19 +55,21 @@ _OneROM Fire 24 with Kernal 04u. The USB-C cable is only for programming._
 
 ## Connecting USBKAV to CBM-II
 
-Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).
+Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).  
+After all, this is just a USBKA plus an Arduino shield (and different firmware).  
 
 ## Troubleshooting
 
 See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for any issue related with keyboard input.  
 Make sure the virtual keyboard (touch screen) is working before testing other functions.  
 
-- Problem: Something weird is happening. Solution: Power-cycle the machine and try again. &nbsp; **No cliché, I'm serious.** &nbsp; Some programs (including mine) mess up the system, and a simple reset does not seem to restore the system at power-on conditions (this is not a C64).  &nbsp; Only then, if you still have problems, proceed with the following items.  
-- Problem: Loading a BASIC program gives "Syntax Error ?" after `RUN`. Solution: Some previously run low-level app/game may have corrupted BASIC areas (happens also after playing some C64 SID tunes). A soft-reset is not enough. Power-cycle the machine.  
-- Problem: The upload file browser finds no files in the SD card. Solution: Make sure your card is inserted correctly and formatted as FAT32. I have not tested cards bigger than 32 GB.  
-- Problem: SID player issues. Solution: Check the [CBM II SID player project](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
-- Problem: Uploading a file causes weird characters to be typed on screen. Solution: This is normal. USBKAV types abbreviated BASIC commands to activate the file transfer routines.  If you are using the original ROM, the first upload after a cold-start will require USBKAV to type-in the entire receiver program. USBKAV can type much faster than a human, but it still requires several seconds. Kernal 04u embeds the receiver so it does not have to be typed-in.  
-- Problem: Sometimes USBKAV tries to type-in the receiver program even using Kernal 04u. Solution: Soft-reset the machine and try uploading again.  
+- Problem: Something weird is happening. &nbsp; Solution: Power-cycle the machine and try again. &nbsp; **No cliché, I'm serious.** &nbsp; Some programs (including mine) mess up the system, and a simple reset does not seem to restore the system at power-on conditions (this is not a C64).  &nbsp; Only then, if you still have problems, proceed with the following items.
+- Problem: USB keyboard is working, but the LCD screen is blank. &nbsp; Solution: You need to install the USBKA**V** Arduino firmware. The USBKA (notice the missing **V**) won't enable the extra functionalities.  
+- Problem: Loading a BASIC program gives "Syntax Error ?" after `RUN`. &nbsp; Solution: Some previously run low-level app/game may have corrupted BASIC areas (happens also after playing some C64 SID tunes). A soft-reset is not enough. Power-cycle the machine.  If you still have problems, that PRG may not be a BASIC program.  
+- Problem: The upload file browser finds no files in the SD card. &nbsp; Solution: Make sure your card is inserted correctly and formatted as FAT32. Try reformatting the card as FAT32 on a PC. I have not tested cards bigger than 32 GB.  
+- Problem: SID player issues. &nbsp; Solution: Check the [CBM II SID player project](https://github.com/0x444454/cbm2/tree/main/sidplayer).
+- Problem: Uploading a file causes weird characters to be typed on screen. &nbsp; Solution: This is normal. &nbsp; USBKAV automatically types-in **abbreviated** BASIC commands to activate the file transfer routines.  If you are using the original ROM, the first upload after a cold-start will require USBKAV to type-in the entire receiver program. USBKAV can type much faster than a human, but it still requires several seconds. **IMPORTANT:** Kernal 04u embeds the receiver so it does not have to be typed-in after a cold-start (but you'll see very few weird chars being typed anyway).  
+- Problem: Sometimes USBKAV tries to type-in the receiver program even using Kernal 04u. &nbsp; Solution: Soft-reset the machine and try uploading again.  
 
 ## But why ?
 
@@ -79,6 +81,7 @@ Make sure the virtual keyboard (touch screen) is working before testing other fu
 **USBKA** hardware references [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka/README.md#references)  
 **ELEGOO 2.8-Inch TFT Touch Screen with SD Card Slot** [Wiki](https://wiki.elegoo.com/en/oshw-parts-%26-accessories/screen-intruduction)  
 **OneROM** [GitHub project](https://github.com/piersfinlayson/one-rom)  
+**USBKAV** Transfer protocol [specs](https://github.com/0x444454/cbm2/blob/main/usbkav/docs/USBKAV_transfer_protocol.md)  
 
 # LICENSE
 
