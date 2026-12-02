@@ -32,7 +32,7 @@ You can use `.PRG`, `.SID`, and `.CBM2` files. For example, you can try with thi
 
 ## Kernal ROM version 04u (optional step)
 
-Installing Kernal 04u is *not* required, so if you want to keep your original ROM you can skip this chapter.  
+Installing Kernal 04u is *not* required, so if you want to keep your original ROM you can skip this chapter, but read the benefits first.  
 
 **Q.** What is the benefit of Kernal 04u ?  
 **A.** If you want to upload files from USBKAV, this will save you several seconds after a cold-boot, as the CBM-II receiver program will be already present.  
