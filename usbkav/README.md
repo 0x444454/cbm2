@@ -1,7 +1,7 @@
 # CBM-II (B128/B256) USB Keyboard Adapter with Video display
 
 This is a superset/expansion of [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).  
-It is simply a USBKA plus a cheap Arduino shield adding touch-screen and SD functionality, but this is all it's needed to implement new interesting functionalities !  
+It is simply a USBKA plus a cheap Arduino shield adding touch-screen and SD functionality, but this is all it's needed to implement new interesting features !  
 
 With **USBKAV**, you can:
 - Connect a **USB keyboard** (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
