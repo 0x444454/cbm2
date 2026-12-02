@@ -62,17 +62,17 @@ Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).
 See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for any issue related with keyboard input.  
 Make sure the virtual keyboard (touch screen) is working before testing other functions.  
 
+- Problem: Something weird is happening. Solution: Power-cycle the machine and try again.  No, really.  Some programs (including mine) mess up the system, and a simple reset does not seem to restore the system at power-on conditions.  Only then proceed with the following items.  
 - Problem: Loading a BASIC program gives "Syntax Error ?" after `RUN`. Solution: Some previously run low-level app/game may have corrupted BASIC areas (happens also after playing some C64 SID tunes). A soft-reset is not enough. Power-cycle the machine.  
-- Problem: The upload file browser finds no files in the SD card. Solution:CMake sure your card is inserted correctly and formatted as FAT32. I have not tested cards bigger than 32 GB.  
+- Problem: The upload file browser finds no files in the SD card. Solution: Make sure your card is inserted correctly and formatted as FAT32. I have not tested cards bigger than 32 GB.  
 - Problem: SID player issues. Solution: Check the [CBM II SID player project](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
 - Problem: Uploading a file causes weird characters to be typed on screen. Solution: This is normal. USBKAV types abbreviated BASIC commands to activate the file transfer routines.  If you are using the original ROM, the first upload after a cold-start will require USBKAV to type-in the entire receiver program. USBKAV can type much faster than a human, but it still requires several seconds. Kernal 04u embeds the receiver so it does not have to be typed-in.  
 - Problem: Sometimes USBKAV tries to type-in the receiver program even using Kernal 04u. Solution: Soft-reset the machine and try uploading again.  
-- Problem: Something weird is happening. Solution: Soft-reset the machine and try again.  
 
 ## But why ?
 
-**Q.** Why not use to floppy disks ?  
-**A.** The main reason is my CBM-II machine is just the motherboard, as I could never find one (for a decent price). Besides, it's cool, and SD cards are a much more convenient/reliable media than floppy disks (and I don't have a floppy drive :-).  
+**Q.** Why not just use floppy disks ?  
+**A.** The main reason is my CBM-II machine is just the motherboard, as I could never find one (for a decent price). **Besides, it's cool**, and SD cards are a much more convenient/reliable media than floppy disks (and I don't have a floppy drive :-).  
 
 ## References
 
