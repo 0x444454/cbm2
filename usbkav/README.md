@@ -69,9 +69,9 @@ Make sure the virtual keyboard (touch screen) is working before testing other fu
 
 ## References
 
-USBKA hardware references [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka/README.md#references)  
-ELEGOO 2.8-Inch TFT Touch Screen with SD Card Slot [Wiki](https://wiki.elegoo.com/en/oshw-parts-%26-accessories/screen-intruduction)
-OneROM [GitHub project](https://github.com/piersfinlayson/one-rom)
+**USBKA** hardware references [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka/README.md#references)  
+**ELEGOO 2.8-Inch TFT Touch Screen with SD Card Slot** [Wiki](https://wiki.elegoo.com/en/oshw-parts-%26-accessories/screen-intruduction)  
+**OneROM** [GitHub project](https://github.com/piersfinlayson/one-rom)  
 
 # LICENSE
 
