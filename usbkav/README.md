@@ -37,7 +37,7 @@ Installing Kernal 04u is *not* required, so if you want to keep your original RO
 **Q.** What is the benefit of Kernal 04u ?  
 **A.** If you want to upload files from USBKAV, this will save you several seconds after a cold-boot, as the CBM-II receiver program will be already present.  
 
-**Q.** Why should I wait several seconds after a cold-boot when I upload files from SD card ?  
+**Q.** Why should I wait several seconds after a cold-boot when I upload files from SD card if I don't use the custom Kernal ?  
 **A.** Because USBKAV is interfaced only via the keyboard connector. &nbsp; So we need to type-in and run a receivers program that "hijacks" the keyboard-handler chip and implements the transfer. USBKAV can type much faster than a human, but  it requires several seconds to get the receiver code installed. Instead, the optional custom Kernal 04u installs the receiver after every reset in a safe SRAM area, so it's already there.  
 
 **Q.** Can I still upload files from USBKAV using the original Kernal ?  
