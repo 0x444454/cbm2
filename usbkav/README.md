@@ -41,7 +41,7 @@ Installing Kernal 04u is *not* required, so if you want to keep your original RO
 **A.** Because USBKAV is interfaced only via the keyboard connector. &nbsp; So we need to type-in and run the receiver program (KBLOAD) that "hijacks" the keyboard-handler chip and implements the transfer. USBKAV can type much faster than a human, but  it requires several seconds to get the receiver code installed. Instead, the optional custom Kernal 04u installs the receiver after every reset in a safe SRAM area, so it's already there.  
 
 **Q.** Can I still upload files from USBKAV using the original Kernal ?  
-**A.** Yes, but the first upload after a cold-boot will take several seconds more to upload the loader.  
+**A.** Yes, but the first upload after a cold-boot will take several seconds more to upload the receiver program.  
 
 **Q.** Does Kernal 04u affect compatibility with other software/hardware ?  
 **A.** No. But bugs happen, so I would not use it for mission critical tasks (e.g. control a manned spaceship ;-).  
