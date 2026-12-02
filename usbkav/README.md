@@ -61,6 +61,7 @@ Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).
 See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for any issue related with keyboard input.  
 Make sure the virtual keyboard (touch screen) is working before testing other functions.  
 
+- Problem: Loading a BASIC program gives "Syntax Error ?" after `RUN`. Solution: Some low level app/game may have corrupted BASIC areas. A soft-reset is not enough. Power-cycle the machine.  
 - Problem: The upload file browser finds no files in the SD card. Solution:CMake sure your card is inserted correctly and formatted as FAT32. I have not tested cards bigger than 32 GB.  
 - Problem: SID player issues. Solution: Check the [CBM II SID player project](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
 - Problem: Uploading a file causes weird characters to be typed on screen. Solution: This is normal. USBKAV types abbreviated BASIC commands to activate the file transfer routines.  If you are using the original ROM, the first upload after a cold-start will require USBKAV to type-in the entire receiver program. USBKAV can type much faster than a human, but it still requires several seconds. Kernal 04u embeds the receiver so it does not have to be typed-in.  
