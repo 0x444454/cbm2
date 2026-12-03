@@ -46,7 +46,7 @@ Installing Kernal 04u is *not* required, so if you want to keep your original RO
 **A.** Yes, but the first upload after a cold-boot will take several seconds more to upload the receiver program.  
 
 **Q.** Does Kernal 04u affect compatibility with other software/hardware ?  
-**A.** No. But bugs happen, so I would not use it for mission critical tasks, like send men to the moon.  
+**A.** No. But bugs happen, so I would not use it for mission critical tasks, like sending men to the moon on a CBM-II controlled spaceship.   
 
 **Q.** I do not want to desolder chips, so no chance for me ?  
 **A.** The [very few] motherboards I have seen all had sockets for ROMs (this is telling how confident Commodore was with their firmware :-), so you **should not** have to desolder anything.  Just flash the firmware on a OneROM with 24 pins, gently remove (and keep) the original Kernal ROM chip, and replace it with the OneROM.  
