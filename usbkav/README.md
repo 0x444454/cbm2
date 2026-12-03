@@ -83,6 +83,14 @@ Make sure the virtual keyboard (touch screen) is working before testing other fu
 **Q.** Why not just use floppy disks ?  
 **A.** The main reason is my CBM-II machine is just the motherboard, as I could never find one (for a decent price). **Besides, it's cool**, and SD cards are a much more convenient/reliable media than floppy disks (and I don't have a floppy drive :-).  
 
+**Q.** I get `.PRG` and `.SID`, but why creating a new CBM2 file format ?  
+**A.** The CBM2 file format supports a single file for seamless loading of software spanning multiple banks. &nbsp; Seemed essential to me. &nbsp;  And specs are trivial (see next).  
+
+## How to create CBM2 files or implement USBKAV transfer protocol
+
+Check the **USBKAV** Transfer protocol [specs](https://github.com/0x444454/cbm2/blob/main/usbkav/docs/USBKAV_transfer_protocol.md)  
+Please open an [issue](https://github.com/0x444454/cbm2/issues) if you have any problems.  
+
 ## References
 
 **USBKA** hardware references [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka/README.md#references)  
