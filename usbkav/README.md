@@ -67,7 +67,7 @@ After all, this is just a USBKA plus an Arduino shield (and different firmware).
 
 ## CBM-II to AT-keyboard mapping
 
-Same as [USBKA](https://github.com/0x444454/cbm2/blob/main/usbka/README.md#CBM-II-to-AT-keyboard-mapping).
+Same as [USBKA](https://github.com/0x444454/cbm2/blob/main/usbka/README.md#cbm-ii-to-at-keyboard-mapping).
 
 ## Troubleshooting
 
