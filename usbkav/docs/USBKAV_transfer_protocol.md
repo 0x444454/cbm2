@@ -1,4 +1,4 @@
-# USBKAV transfer protocol
+# USBKAV transfer protocol and CBM2 format
 
 USBKAV normally translates keyboard input from a USB keyboard or touch-screen, but it also implements a transfer protocol to upload and run binary data/code to the CBM-II.  
 
