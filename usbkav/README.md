@@ -55,7 +55,7 @@ It is made to be 100% compatible with the original 04b Kernal.
 **How to install:**  
 - Download the [Kernal 04u](release/901244-04u-Kernal.bin) image.  
 - Flash it on a 24-pin "2364" compatible Flash ROM like the [OneROM](https://onerom.org) _Fire 24_. You can also burn it on a 27C64 EPROM, but you'll need a 28-pin to 24-pin adapter.  
-- Replace the original ROM in U17, which is unfortunately unlabeled (**mystery socket**) on the motherboard. **You may enjoy solving the mystery yourself**, or **[spoiler !]** just check the picture below to find its location ;-).   
+- Replace the original ROM in U17, which is unfortunately unlabeled (**mystery socket**) on the motherboard. **You may enjoy solving the mystery yourself**, or &nbsp;&nbsp; **!!!\*\*spoiler\*\* !!!** &nbsp;&nbsp; just check the picture below to find its location ;-).   
 
 ![overall](media/kernal_rom.jpg)
 _OneROM Fire 24 with Kernal 04u. The USB-C cable is only for programming._  
