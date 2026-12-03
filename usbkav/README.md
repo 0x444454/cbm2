@@ -12,7 +12,7 @@ With **USBKAV**, you can:
 All of the above through the sole keyboard interface.  
 
 **NOTE: This is for High-Profile machines (separate keyboard).**  However, it can be adapted for Low-Profile machines.  
-The current prototype is using a breadboard. PCB is work in progress.  
+The current prototype is using a breadboard, as the PCB is work in progress.  
 
 ![keyboard](media/usbkav_keyboard.png) ![browser](media/usbkav_browser.png) ![upload](media/usbkav_upload.png)
 *Screenshots from the LCD touch-screen*
