@@ -58,7 +58,7 @@ It is made to be 100% compatible with the original 04b Kernal.
 - Replace the original ROM in U17, which is unfortunately unlabeled (**mystery socket**) on the motherboard. **You may enjoy solving the mystery yourself**, or &nbsp;&nbsp; **!!!\*\*spoiler\*\* !!!** &nbsp;&nbsp; just check the picture below to find its location ;-).   
 
 ![overall](media/kernal_rom.jpg)
-_OneROM Fire 24 with Kernal 04u. The USB-C cable is only for programming._  
+_OneROM Fire 24 with Kernal 04u. The USB-C cable is only for programming, no worries :) ._  
 
 ## Connecting USBKAV to CBM-II
 
