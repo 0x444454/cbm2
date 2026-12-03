@@ -95,6 +95,10 @@ Leave DB25 pins 23 and 24 unconnected.
 If your CH9350L module has a "485" pin, leave it unconnected.  
 If your module (e.g. _Mustpoint Ch9350_) has 5 DIP-switches, set all of them to the "1" position (printed on the PCB; ignore the "ON" label on the DIP-switches). This will set it to **USB host**, **States 0/1**, serial interface at **115200 baud**.  
 
+### Install firmware
+
+Download and install the Mega [firmware](https://github.com/0x444454/cbm2/blob/main/usbka/release/usbka.ino.hex).
+
 ### CH9350L module to USB keyboard
 
 Connect your USB keyboard to the module’s USB-A socket.  
@@ -136,6 +140,36 @@ After you have double checked everything and made sure there are no shorts, you 
 
 **Always power off the computer first. Then the USBKA (Arduino Mega).**  
 
+
+## CBM-II to AT-keyboard mapping
+
+**Note:** Secondary function of a key using SHIFT is specified using the "/" separator.  
+
+| CBM-II key / function | AT / USB keyboard key |
+|---|---|
+| Letters, digits and punctuation | [idem] |
+| F1–F10 | [idem] |
+| ESC | [idem] |
+| TAB | [idem] |
+| RETURN | Enter |
+| SPACE | [idem] |
+| Cursor keys | Arrow keys |
+| SHIFT | [idem] |
+| SHIFT LOCK | Caps Lock (toggle) |
+| CTRL | [idem] |
+| Commodore | Left or right Windows/GUI |
+| π | Backslash (`\`) |
+| ← / £ | F11 or backtick ( ` ) |
+| INS/DEL | Backspace or Delete |
+| CLR/HOME | F12 |
+| OFF/RVS | Print Screen |
+| NORM/GRAPH | Scroll Lock |
+| RUN/STOP | Pause |
+| CE | End |
+| Numpad `?` | Num Lock |
+| Numpad `00` | Shift + numpad `0` |
+| Other numpad keys | Corresponding numpad key |
+| UPLOAD (USBKAV, with LCD detected) | Page Up |
 
 ## Troubleshooting
 
