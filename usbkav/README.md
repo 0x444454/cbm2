@@ -55,7 +55,7 @@ Installing Kernal 04u is *not* required, so if you want to keep your original RO
 **A.** Sure. But please note the Kernal uses 2364 (24-pin) chips, so an EPROM will need a 28-pin to 24-pin adapter.  
 
 
-Kernal 04u is a modified version of the original Kernal 04b so that USBKAV can upload files almost immediately, without the need to wait several seconds to upload the receiver program after a cold-boot.  
+Recap: Kernal 04u is a modified version of the original Kernal 04b so that USBKAV can upload files almost immediately, without the need to wait several seconds to upload the receiver program after a cold-boot.  
 It is made to be 100% compatible with the original 04b Kernal.
 
 **How to install:**  
