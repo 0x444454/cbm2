@@ -88,7 +88,7 @@ Make sure the virtual keyboard (touch screen) is working before testing other fu
 
 ## How to create CBM2 files or implement USBKAV transfer protocol
 
-Check the **USBKAV** Transfer protocol [specs](https://github.com/0x444454/cbm2/blob/main/usbkav/docs/USBKAV_transfer_protocol.md)  
+Check the **USBKAV** Transfer protocol [specs](https://github.com/0x444454/cbm2/blob/main/usbkav/docs/USBKAV_transfer_protocol.md).  
 Please open an [issue](https://github.com/0x444454/cbm2/issues) if you have any problems.  
 
 ## References
