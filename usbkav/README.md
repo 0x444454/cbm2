@@ -5,7 +5,7 @@ It is simply a USBKA plus a cheap Arduino shield adding touch-screen and SD func
 
 With **USBKAV**, you can:
 - Connect a **USB keyboard** (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
-- and/or use the **LCD touch-screen** as a keyboard, showing PETSCII characters depending on the modifier key.  No USB keyboard required (small fingers required).  
+- and/or use the **LCD touch-screen** as a keyboard, showing PETSCII characters depending on the modifier key.  No USB keyboard required (but stick or small fingers recommended ;-).  
 - and/or **fast upload** programs/binaries and execute them automatically.  
 - and/or play C64 **SID tunes** on SD card injecting them wrapped into a [SID player](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
 
