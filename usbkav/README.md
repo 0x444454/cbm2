@@ -7,7 +7,9 @@ With **USBKAV**, you can:
 - Connect a **USB keyboard** (same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka)).  
 - and/or use the **LCD touch-screen** as a keyboard, showing PETSCII characters depending on the modifier key.  No USB keyboard required (but stylus or small fingers recommended ;-).  
 - and/or **fast upload** programs/binaries and execute them automatically.  
-- and/or play C64 **SID tunes** on SD card injecting them wrapped into a [SID player](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
+- and/or play C64 **SID tunes** on SD card injecting them wrapped into a [SID player](https://github.com/0x444454/cbm2/tree/main/sidplayer).
+
+All of the above through the sole keyboard interface.  
 
 **NOTE: This is for High-Profile machines (separate keyboard).**  However, it can be adapted for Low-Profile machines.  
 The current prototype is using a breadboard. PCB is work in progress.  
