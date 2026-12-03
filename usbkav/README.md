@@ -51,7 +51,7 @@ Installing Kernal 04u is *not* required, so if you want to keep your original RO
 **Q.** I do not want to desolder chips, so no chance for me ?  
 **A.** The [very few] motherboards I have seen all had sockets for ROMs (this is telling how confident Commodore was with their firmware :-), so you **should not** have to desolder anything.  Just flash the firmware on a OneROM with 24 pins, gently remove (and keep) the original Kernal ROM chip, and replace it with the OneROM.  
 
-**Q.** OneROM ? Can I use a classic EPROM ?
+**Q.** OneROM ? Can I use a classic EPROM ?  
 **A.** Sure. But please note the Kernal uses 2364 (24-pin) chips, so an EPROM will need a 28-pin to 24-pin adapter.  
 
 
