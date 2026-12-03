@@ -65,6 +65,10 @@ _OneROM Fire 24 with Kernal 04u. The USB-C cable is only for programming, no wor
 Same as [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka).  
 After all, this is just a USBKA plus an Arduino shield (and different firmware).  
 
+## CBM-II to AT-keyboard mapping
+
+Same as [USBKA](https://github.com/0x444454/cbm2/edit/main/usbka/README.md#CBM-II-to-AT-keyboard-mapping).
+
 ## Troubleshooting
 
 See the [USBKA](https://github.com/0x444454/cbm2/tree/main/usbka) project for any issue related with keyboard input.  
