@@ -239,7 +239,7 @@ PB remains stable while the receiver waits for PC4 to be released.
 
 The receiver resets PB to zero after successfully completing a non-executable chunk, before returning to READY.  
 
-## 5. Chunk and file format
+## 5. CBM2 multi-bank file format
 
 A CBM2 file contains one or more chunks concatenated one after each other.  
 There is no file-level header.  
