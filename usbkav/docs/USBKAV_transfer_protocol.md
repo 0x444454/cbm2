@@ -24,9 +24,9 @@ Higher speeds may be possible but untested (TBD).
 
 **Supported file types:**  
 
-- .CBM2: One or more binary data chunks, with optional CRC checks and execution requests.
-- .PRG: Program data with a two-byte load address into bank 1. If the .PRG is a BASIC program, it is autostarted with RUN.
-- .SID: C64 SID tune, bundled with the CBM-II [SID player](https://github.com/0x444454/cbm2/tree/main/sidplayer).
+- .CBM2: One or more binary data chunks, with optional CRC checks and execution requests. This new file format is needed to seamlessly handle multi-bank software.  
+- .PRG: Program data with a two-byte load address into bank 1. If the .PRG is a BASIC program, it is autostarted with RUN.  
+- .SID: C64 SID tune, bundled with the CBM-II [SID player](https://github.com/0x444454/cbm2/tree/main/sidplayer).  
 
 NOTE: .PRG and .SID files are wrapped into CBM2 format before transmission.  
 
