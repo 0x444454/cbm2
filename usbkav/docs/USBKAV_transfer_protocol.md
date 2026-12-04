@@ -7,7 +7,7 @@ The KBLOAD code is either embedded in the modified [Kernal ROM version 04u](rele
 
 This doc discusses:
 - Binary protocol over the CBM-II keyboard connector.
-- The ".CBM2" file format.
+- The [CBM2](#5-cbm2-multi-bank-file-format) file format for multi-bank apps.
 - Receiver startup, checks, and handoff.
 
 ## 1. Overview
