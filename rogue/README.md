@@ -8,6 +8,7 @@ Ported from Classic Rogue 5.4.4: https://github.com/Davidslv/rogue.
 
 - A Commodore B128 or B256 (CBM-II series 600 and 700).
 - A disk drive or USBKAV device [work in progress].
+- For color support use the TRX64 CBM2 core.
 
 #### NOTE: Looking for a Commodore C128 (not B128) version ?
 Check here: https://github.com/0x444454/Rogue-C128
@@ -29,6 +30,7 @@ Binaries are [here](release/)
 - Code and some data stay (barely !) in bank 1, while most strings and other structs are moved to bank 2.  
 - I/O routines are replaced with CBM-II versions.
 - Huge PETSCII "Graphics" upgrade ;-) ... Make sure you have the latest [901232-02](https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/b/characters.901232-02.bin) Char ROM.
+- Supports colors in the TRX64 CBM2 core (make sure "Color RAM" option is enabled).
 
 # LICENSE
 
