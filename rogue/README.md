@@ -6,7 +6,7 @@ Ported from Classic Rogue 5.4.4: https://github.com/Davidslv/rogue.
 
 ## Requirements
 
-- A Commodore B128 or B256 (CBM-II series 600 and 700).
+- A Commodore B128 or B256 (CBM-II series 600 and 700), or compatible emulator.
 - A disk drive or USBKAV device [work in progress].
 - For **color support** use the TRX64 CBM2 core.
 
