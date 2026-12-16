@@ -8,7 +8,7 @@ Ported from Classic Rogue 5.4.4: https://github.com/Davidslv/rogue.
 
 - A Commodore B128 or B256 (CBM-II series 600 and 700).
 - A disk drive or USBKAV device [work in progress].
-- For color support use the TRX64 CBM2 core.
+- For **color support** use the TRX64 CBM2 core.
 
 #### NOTE: Looking for a Commodore C128 (not B128) version ?
 Check here: https://github.com/0x444454/Rogue-C128
